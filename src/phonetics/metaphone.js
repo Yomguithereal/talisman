@@ -16,7 +16,7 @@ import deburr from 'lodash/deburr';
  * Series of rules to apply.
  */
 const RULES = [
-  [/([bcdfhjklmnpqrstvwxyz])\1+/g, '$1'],
+  [/([bdfhjklmnpqrstvwxyz])\1+/g, '$1'],
   [/^ae/g, 'E'],
   [/^[gkp]n/g, 'N'],
   [/^wr/g, 'R'],
@@ -29,16 +29,18 @@ const RULES = [
   [/c(?=ia)/g, 'X'],
   [/[st](?=i[ao])/g, 'X'],
   [/s?c(?=[iey])/g, 'S'],
+  [/ck/g, 'K'],
   [/[cq]/g, 'K'],
+  [/gn(?=(ed)?$)/g, 'N'],
   [/dg(?=[iey])/g, 'J'],
   [/d/g, 'T'],
   [/g(?=h[^aeiou])/g, ''],
-  [/gn(ed)?/g, 'N'],
   [/([^g]|^)g(?=[iey])/g, '$1J'],
   [/g+/g, 'K'],
   [/ph/g, 'F'],
   [/([aeiou])h(?=\b|[^aeiou])/g, '$1'],
   [/[wy](?![aeiou])/g, ''],
+  [/x/g, 'KS'],
   [/z/g, 'S'],
   [/v/g, 'F'],
   [/(?!^)[aeiou]+/g, '']

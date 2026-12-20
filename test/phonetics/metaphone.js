@@ -24,7 +24,17 @@ describe('metaphone', function() {
       ['AM', 'am'],
       ['S', 'say'],
       ['FSNT', 'pheasant'],
-      ['KT', 'god']
+      ['KT', 'god'],
+      ['BLK', 'black'],
+      ['XK', 'check'],
+      ['BKS', 'box'],
+      ['AKS', 'axe'],
+      ['SLFN', 'xylophone'],
+      ['AKSTNT', 'accident'],
+      ['SKSS', 'success'],
+      ['SKNL', 'signal'],
+      ['SN', 'sign'],
+      ['SNT', 'signed']
     ];
 
     tests.forEach(function([code, word]) {
