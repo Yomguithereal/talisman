@@ -38,6 +38,8 @@ const PATTERNS = {
       [/([^A])H/g, '$1'],
       [/(.)H[^A]/g, '$1'],
       [/AW/g, 'A'],
+    ],
+    last: [
       [/S$/g, ''],
       [/AY$/g, 'Y'],
       [/A$/g, ''],
@@ -77,7 +79,8 @@ const PATTERNS = {
       [/AY$/g, 'Y'],
       [/A+$/g, ''],
       [/^\w/g, ''],
-    ]
+    ],
+    last: []
   }
 };
 
@@ -123,8 +126,18 @@ function nysiis(type, name) {
     name = name.replace(match, replacement);
   }
 
-  // Returning the squeezed code
-  return firstLetter + squeeze(name);
+  // Squeezing the code before the last substitutions, so that a trailing
+  // run of S or A is dropped as a whole
+  name = squeeze(name);
+
+  // Applying the last substitutions
+  for (let i = 0, l = patterns.last.length; i < l; i++) {
+    const [match, replacement] = patterns.last[i];
+
+    name = name.replace(match, replacement);
+  }
+
+  return firstLetter + name;
 }
 
 /**

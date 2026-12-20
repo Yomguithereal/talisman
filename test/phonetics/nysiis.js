@@ -28,7 +28,10 @@ describe('nysiis', function() {
       ['FFALBAD', 'Philbert'],
       ['HARY', 'Harry'],
       ['MCANSY', 'Mackenzie'],
-      ['ANAD', 'ANANND']
+      ['ANAD', 'ANANND'],
+      ['R', 'Ross'],
+      ['BL', 'Bliss'],
+      ['SAB', 'Sabia']
     ];
 
     tests.forEach(function([code, word]) {
