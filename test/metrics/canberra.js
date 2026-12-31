@@ -32,6 +32,11 @@ describe('canberra', function() {
     }, /dimension/);
   });
 
+  it('should treat a zero coordinate pair as contributing 0.', function() {
+    assert.strictEqual(canberra([0], [0]), 0);
+    assert.strictEqual(canberra([0, 2], [0, 4]), 2 / 6);
+  });
+
   it('should correctly compute the canberra distance of n-dimensions vectors.', function() {
     tests.forEach(function({a, b, distance}) {
       assert.strictEqual(canberra(a, b), distance);

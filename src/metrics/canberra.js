@@ -24,8 +24,14 @@ export default function canberra(a, b) {
 
   let distance = 0;
 
-  for (let i = 0, l = a.length; i < l; i++)
-    distance += Math.abs(a[i] - b[i]) / (Math.abs(a[i]) + Math.abs(b[i]));
+  for (let i = 0, l = a.length; i < l; i++) {
+    const denominator = Math.abs(a[i]) + Math.abs(b[i]);
+
+    // Both coordinates are zero: this dimension contributes nothing
+    // instead of 0 / 0.
+    if (denominator !== 0)
+      distance += Math.abs(a[i] - b[i]) / denominator;
+  }
 
   return distance;
 }
