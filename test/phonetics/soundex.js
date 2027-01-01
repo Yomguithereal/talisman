@@ -55,16 +55,18 @@ describe('soundex', function() {
 
   it('should compute the refined soundex code correctly.', function() {
     const tests = [
-      ['T6036084', 'testing'],
-      ['T6036084', 'TESTING'],
-      ['T60', 'The'],
-      ['Q503', 'quick'],
-      ['B1908', 'brown'],
-      ['F205', 'fox'],
-      ['J408106', 'jumped'],
-      ['O0209', 'over'],
-      ['L7050', 'lazy'],
-      ['D6043', 'dogs']
+      ['T036084', 'testing'],
+      ['T036084', 'TESTING'],
+      ['T0', 'The'],
+      ['Q03', 'quick'],
+      ['B908', 'brown'],
+      ['F05', 'fox'],
+      ['J08106', 'jumped'],
+      ['O209', 'over'],
+      ['L050', 'lazy'],
+      ['D043', 'dogs'],
+      ['L', 'L'],
+      ['', '']
     ];
 
     tests.forEach(function([code, word]) {

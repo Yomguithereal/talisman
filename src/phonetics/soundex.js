@@ -92,7 +92,7 @@ export function refined(name) {
   // Process the code for the name's tail
   let tail = '';
 
-  for (let i = 0, l = name.length; i < l; i++) {
+  for (let i = 1, l = name.length; i < l; i++) {
     if (REFINED_TRANSLATIONS[name[i]] !== 'D')
       tail += REFINED_TRANSLATIONS[name[i]];
   }
